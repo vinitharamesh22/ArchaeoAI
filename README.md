@@ -1,10 +1,9 @@
-# ArchaeoAI: Google sign-in (Phase 1 authentication)
-
+# ArchaeoAI: Google sign-in 
 Flow: browser -> `GET /auth/google/login` -> Google consent -> `GET /auth/google/callback`
 (server exchanges the code with PKCE, validates the ID token) -> user upserted -> random session
 token set in an HttpOnly cookie -> redirect to the app.
 
-## 1. Google Cloud setup (required, only you can do this)
+## 1. Google Cloud setup 
 1. console.cloud.google.com -> create a project -> APIs & Services -> OAuth consent screen.
 2. Credentials -> Create credentials -> OAuth client ID -> Web application.
 3. Authorized redirect URI: `http://localhost:8000/auth/google/callback` (add your HTTPS production URL later).
